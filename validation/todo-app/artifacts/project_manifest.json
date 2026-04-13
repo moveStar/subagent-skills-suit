@@ -1,0 +1,57 @@
+{
+  "$schema": "project_manifest_v1",
+  "project_name": "Todo App",
+  "description": "一个支持分类、标签和搜索的待办事项管理应用",
+  "goals": [
+    "用户可以注册登录并管理个人待办事项",
+    "支持按分类和标签组织待办，快速筛选定位",
+    "提供简洁高效的操作体验，核心操作不超过 2 次点击"
+  ],
+  "target_users": "个人效率工具用户，需要轻量级任务管理，不需要团队协作功能",
+  "core_features": [
+    "用户注册与登录",
+    "Todo 增删改查",
+    "Todo 状态切换（待办/完成）",
+    "分类管理（CRUD）",
+    "标签管理（多标签）",
+    "按分类/标签/状态筛选",
+    "关键词搜索"
+  ],
+  "tech_stack": {
+    "frontend": "Vue3 + Vite + TypeScript",
+    "backend": "Python + FastAPI",
+    "database": "PostgreSQL",
+    "deployment": "Docker"
+  },
+  "terminals": ["PC Web"],
+  "auth_level": "basic_role",
+  "third_party_integrations": [],
+  "constraints": [
+    "单用户数据隔离，用户只能看到自己的 Todo",
+    "PC Web 优先，暂不做移动端适配"
+  ],
+  "out_of_scope": [
+    "团队协作/共享 Todo",
+    "提醒/通知功能",
+    "文件附件",
+    "移动端 App",
+    "第三方登录"
+  ],
+  "file_ownership": {
+    "prd.md": "Emma",
+    "stories.json": "Emma",
+    "roadmap.md": "Emma",
+    "risk_register.md": "Emma",
+    "ui_spec.md": "Ella",
+    "design_tokens.json": "Ella",
+    "openapi.yaml": "Jack",
+    "migrations/": "Jack",
+    "src/backend/": "Jack",
+    "src/frontend/": "Lucy",
+    "test_plan.md": "Kyle",
+    "test_cases.json": "Kyle",
+    "quality_report.md": "Kyle"
+  },
+  "created_at": "2026-04-13T12:00:00Z",
+  "version": "1.0.0"
+}

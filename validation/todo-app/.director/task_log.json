@@ -1,0 +1,12 @@
+{
+  "project": "Todo App",
+  "tasks": [
+    {
+      "task_id": "PHASE-0-DIRECTOR-001",
+      "role": "Director",
+      "phase": 0,
+      "status": "done",
+      "artifacts_produced": ["artifacts/project_manifest.json"]
+    }
+  ]
+}

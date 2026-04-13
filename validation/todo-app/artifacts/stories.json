@@ -1,0 +1,538 @@
+{
+  "$schema": "stories_v1",
+  "version": "1.0.0",
+  "stories": [
+    {
+      "id": "US-001",
+      "title": "用户注册账号",
+      "as_a": "新用户",
+      "i_want": "通过邮箱和密码注册账号",
+      "so_that": "我可以拥有自己的待办管理空间",
+      "priority": "P0",
+      "story_points": 5,
+      "acceptance_criteria": [
+        {
+          "id": "AC-001-1",
+          "given": "用户在注册页面",
+          "when": "输入有效邮箱和符合规则的密码（>=8位，含字母和数字）并提交",
+          "then": "系统创建账号并跳转到登录页，显示注册成功提示",
+          "testable": true
+        },
+        {
+          "id": "AC-001-2",
+          "given": "用户在注册页面",
+          "when": "输入已被注册的邮箱并提交",
+          "then": "系统提示「该邮箱已被注册」，不创建重复账号",
+          "testable": true
+        },
+        {
+          "id": "AC-001-3",
+          "given": "用户在注册页面",
+          "when": "输入不符合规则的密码（少于8位或缺少字母/数字）",
+          "then": "系统实时显示密码格式错误提示，提交按钮不可用",
+          "testable": true
+        }
+      ],
+      "dependencies": [],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-002",
+      "title": "用户登录系统",
+      "as_a": "已注册用户",
+      "i_want": "使用邮箱和密码登录系统",
+      "so_that": "我可以访问自己的待办事项数据",
+      "priority": "P0",
+      "story_points": 5,
+      "acceptance_criteria": [
+        {
+          "id": "AC-002-1",
+          "given": "用户在登录页面",
+          "when": "输入正确的邮箱和密码并提交",
+          "then": "系统验证通过，返回 JWT Token，跳转到 Todo 列表页",
+          "testable": true
+        },
+        {
+          "id": "AC-002-2",
+          "given": "用户在登录页面",
+          "when": "输入错误的邮箱或密码并提交",
+          "then": "系统提示「邮箱或密码错误」，不泄露具体哪个字段错误",
+          "testable": true
+        },
+        {
+          "id": "AC-002-3",
+          "given": "用户已登录",
+          "when": "点击退出登录按钮",
+          "then": "系统清除本地 Token，跳转到登录页",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-001"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-003",
+      "title": "登录态保护与自动跳转",
+      "as_a": "未登录用户",
+      "i_want": "被自动引导到登录页面",
+      "so_that": "系统数据受到保护，未授权用户无法访问",
+      "priority": "P1",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-003-1",
+          "given": "用户未登录（无有效 Token）",
+          "when": "访问 Todo 列表页或其他受保护页面",
+          "then": "系统自动重定向到登录页",
+          "testable": true
+        },
+        {
+          "id": "AC-003-2",
+          "given": "用户的 JWT Token 已过期",
+          "when": "发起任何 API 请求",
+          "then": "系统返回 401 状态码，前端跳转到登录页并提示「登录已过期」",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-002"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-004",
+      "title": "新增 Todo",
+      "as_a": "已登录用户",
+      "i_want": "快速创建一条新的待办事项",
+      "so_that": "我可以记录需要完成的任务",
+      "priority": "P0",
+      "story_points": 5,
+      "acceptance_criteria": [
+        {
+          "id": "AC-004-1",
+          "given": "用户在 Todo 列表页",
+          "when": "点击新增按钮，输入标题（必填）和描述（选填），选择分类和标签后提交",
+          "then": "新 Todo 出现在列表顶部，状态默认为「待办」",
+          "testable": true
+        },
+        {
+          "id": "AC-004-2",
+          "given": "用户在新增 Todo 表单",
+          "when": "未填写标题直接提交",
+          "then": "系统提示「标题不能为空」，阻止提交",
+          "testable": true
+        },
+        {
+          "id": "AC-004-3",
+          "given": "用户在新增 Todo 表单",
+          "when": "输入超过 200 字符的标题",
+          "then": "系统提示「标题长度不能超过 200 字符」，阻止提交",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-002"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-005",
+      "title": "查看 Todo 列表",
+      "as_a": "已登录用户",
+      "i_want": "查看我的所有待办事项列表",
+      "so_that": "我可以纵览当前的任务情况",
+      "priority": "P0",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-005-1",
+          "given": "用户已登录并有多条 Todo",
+          "when": "进入 Todo 列表页",
+          "then": "显示当前用户的所有 Todo，包含标题、状态、分类和标签信息",
+          "testable": true
+        },
+        {
+          "id": "AC-005-2",
+          "given": "用户已登录但没有任何 Todo",
+          "when": "进入 Todo 列表页",
+          "then": "显示空状态引导，提示用户创建第一条 Todo",
+          "testable": true
+        },
+        {
+          "id": "AC-005-3",
+          "given": "系统中存在多个用户的数据",
+          "when": "用户 A 登录并查看列表",
+          "then": "只能看到用户 A 自己的 Todo，看不到其他用户的数据",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-004"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-006",
+      "title": "编辑 Todo",
+      "as_a": "已登录用户",
+      "i_want": "修改已有的待办事项内容",
+      "so_that": "我可以更新任务信息以保持准确",
+      "priority": "P1",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-006-1",
+          "given": "用户在 Todo 列表页",
+          "when": "点击某条 Todo 的编辑按钮，修改标题和描述后保存",
+          "then": "Todo 信息更新成功，列表中显示最新内容",
+          "testable": true
+        },
+        {
+          "id": "AC-006-2",
+          "given": "用户在编辑 Todo 表单",
+          "when": "清空标题后尝试保存",
+          "then": "系统提示「标题不能为空」，阻止保存",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-004"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-007",
+      "title": "删除 Todo",
+      "as_a": "已登录用户",
+      "i_want": "删除不再需要的待办事项",
+      "so_that": "我的列表保持整洁，只保留有效任务",
+      "priority": "P1",
+      "story_points": 2,
+      "acceptance_criteria": [
+        {
+          "id": "AC-007-1",
+          "given": "用户在 Todo 列表页",
+          "when": "点击某条 Todo 的删除按钮并确认",
+          "then": "该 Todo 被永久删除，从列表中消失",
+          "testable": true
+        },
+        {
+          "id": "AC-007-2",
+          "given": "用户在 Todo 列表页",
+          "when": "点击某条 Todo 的删除按钮后取消",
+          "then": "Todo 不被删除，列表保持不变",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-004"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-008",
+      "title": "切换 Todo 状态",
+      "as_a": "已登录用户",
+      "i_want": "将 Todo 在「待办」和「已完成」之间切换",
+      "so_that": "我可以跟踪任务的完成进度",
+      "priority": "P0",
+      "story_points": 2,
+      "acceptance_criteria": [
+        {
+          "id": "AC-008-1",
+          "given": "用户在 Todo 列表页，某条 Todo 状态为「待办」",
+          "when": "点击状态切换控件",
+          "then": "该 Todo 状态变为「已完成」，视觉样式即时更新（如加删除线）",
+          "testable": true
+        },
+        {
+          "id": "AC-008-2",
+          "given": "用户在 Todo 列表页，某条 Todo 状态为「已完成」",
+          "when": "点击状态切换控件",
+          "then": "该 Todo 状态恢复为「待办」，视觉样式即时更新",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-004"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-009",
+      "title": "创建和编辑分类",
+      "as_a": "已登录用户",
+      "i_want": "创建和编辑待办分类",
+      "so_that": "我可以按主题组织待办事项",
+      "priority": "P1",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-009-1",
+          "given": "用户在分类管理页面",
+          "when": "输入分类名称并提交",
+          "then": "新分类创建成功，出现在分类列表中",
+          "testable": true
+        },
+        {
+          "id": "AC-009-2",
+          "given": "用户在分类管理页面",
+          "when": "输入与已有分类同名的名称并提交",
+          "then": "系统提示「分类名称已存在」，阻止创建",
+          "testable": true
+        },
+        {
+          "id": "AC-009-3",
+          "given": "用户在分类管理页面",
+          "when": "点击某个分类的编辑按钮，修改名称后保存",
+          "then": "分类名称更新成功，所有关联 Todo 的分类显示同步更新",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-002"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-010",
+      "title": "删除分类",
+      "as_a": "已登录用户",
+      "i_want": "删除不再使用的分类",
+      "so_that": "分类列表保持整洁",
+      "priority": "P1",
+      "story_points": 2,
+      "acceptance_criteria": [
+        {
+          "id": "AC-010-1",
+          "given": "用户在分类管理页面，某分类下有关联的 Todo",
+          "when": "点击删除该分类并确认",
+          "then": "分类被删除，该分类下的 Todo 的分类字段置为空，Todo 本身不被删除",
+          "testable": true
+        },
+        {
+          "id": "AC-010-2",
+          "given": "用户在分类管理页面，某分类下无关联 Todo",
+          "when": "点击删除该分类并确认",
+          "then": "分类被直接删除，从列表中消失",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-009"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-011",
+      "title": "为 Todo 指定分类",
+      "as_a": "已登录用户",
+      "i_want": "在创建或编辑 Todo 时选择所属分类",
+      "so_that": "我可以将 Todo 归类到合适的类别中",
+      "priority": "P1",
+      "story_points": 2,
+      "acceptance_criteria": [
+        {
+          "id": "AC-011-1",
+          "given": "用户在新增/编辑 Todo 表单，且已创建至少一个分类",
+          "when": "从分类下拉列表中选择一个分类后保存",
+          "then": "Todo 关联到所选分类，列表中显示对应分类名称",
+          "testable": true
+        },
+        {
+          "id": "AC-011-2",
+          "given": "用户在新增 Todo 表单",
+          "when": "不选择任何分类直接保存",
+          "then": "Todo 创建成功，分类字段为空，列表中分类列显示为空",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-004", "US-009"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-012",
+      "title": "创建和删除标签",
+      "as_a": "已登录用户",
+      "i_want": "创建和删除标签",
+      "so_that": "我可以用多维度的标签来标记待办事项",
+      "priority": "P1",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-012-1",
+          "given": "用户在标签管理页面",
+          "when": "输入标签名称并提交",
+          "then": "新标签创建成功，出现在标签列表中",
+          "testable": true
+        },
+        {
+          "id": "AC-012-2",
+          "given": "用户在标签管理页面",
+          "when": "输入与已有标签同名的名称并提交",
+          "then": "系统提示「标签名称已存在」，阻止创建",
+          "testable": true
+        },
+        {
+          "id": "AC-012-3",
+          "given": "用户在标签管理页面，某标签已关联多条 Todo",
+          "when": "点击删除该标签并确认",
+          "then": "标签被删除，关联的 Todo 解除与该标签的关系，Todo 本身不被删除",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-002"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-013",
+      "title": "为 Todo 添加多标签",
+      "as_a": "已登录用户",
+      "i_want": "在创建或编辑 Todo 时选择多个标签",
+      "so_that": "我可以用多个维度描述一条待办事项",
+      "priority": "P1",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-013-1",
+          "given": "用户在新增/编辑 Todo 表单，且已创建多个标签",
+          "when": "选择 2 个以上标签后保存",
+          "then": "Todo 关联到所选的所有标签，列表中显示所有标签",
+          "testable": true
+        },
+        {
+          "id": "AC-013-2",
+          "given": "用户在编辑 Todo 表单，该 Todo 已有标签",
+          "when": "取消某个标签的选择后保存",
+          "then": "Todo 与该标签的关联被移除，列表中不再显示该标签",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-004", "US-012"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-014",
+      "title": "按分类筛选 Todo",
+      "as_a": "已登录用户",
+      "i_want": "按分类筛选 Todo 列表",
+      "so_that": "我可以聚焦查看某一类别的待办事项",
+      "priority": "P1",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-014-1",
+          "given": "用户在 Todo 列表页，有多个分类的 Todo",
+          "when": "在筛选栏选择某个分类",
+          "then": "列表只显示该分类下的 Todo，其他分类的 Todo 被隐藏",
+          "testable": true
+        },
+        {
+          "id": "AC-014-2",
+          "given": "用户已选择某个分类筛选",
+          "when": "点击「全部」或清除筛选",
+          "then": "列表恢复显示所有 Todo",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-005", "US-011"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-015",
+      "title": "按标签筛选 Todo",
+      "as_a": "已登录用户",
+      "i_want": "按标签筛选 Todo 列表",
+      "so_that": "我可以快速找到带有特定标签的任务",
+      "priority": "P1",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-015-1",
+          "given": "用户在 Todo 列表页，有多个标签的 Todo",
+          "when": "在筛选栏选择某个标签",
+          "then": "列表只显示包含该标签的 Todo",
+          "testable": true
+        },
+        {
+          "id": "AC-015-2",
+          "given": "用户已选择标签筛选",
+          "when": "点击「全部」或清除筛选",
+          "then": "列表恢复显示所有 Todo",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-005", "US-013"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-016",
+      "title": "按状态筛选 Todo",
+      "as_a": "已登录用户",
+      "i_want": "按状态（待办/已完成/全部）筛选 Todo",
+      "so_that": "我可以分别查看未完成和已完成的任务",
+      "priority": "P1",
+      "story_points": 2,
+      "acceptance_criteria": [
+        {
+          "id": "AC-016-1",
+          "given": "用户在 Todo 列表页，有待办和已完成的 Todo",
+          "when": "选择「待办」筛选",
+          "then": "列表只显示状态为「待办」的 Todo",
+          "testable": true
+        },
+        {
+          "id": "AC-016-2",
+          "given": "用户在 Todo 列表页",
+          "when": "选择「已完成」筛选",
+          "then": "列表只显示状态为「已完成」的 Todo",
+          "testable": true
+        },
+        {
+          "id": "AC-016-3",
+          "given": "用户在 Todo 列表页",
+          "when": "选择「全部」筛选",
+          "then": "列表显示所有状态的 Todo",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-005", "US-008"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    },
+    {
+      "id": "US-017",
+      "title": "关键词搜索 Todo",
+      "as_a": "已登录用户",
+      "i_want": "通过关键词搜索待办事项",
+      "so_that": "我可以在大量 Todo 中快速定位目标任务",
+      "priority": "P1",
+      "story_points": 3,
+      "acceptance_criteria": [
+        {
+          "id": "AC-017-1",
+          "given": "用户在 Todo 列表页",
+          "when": "在搜索框输入关键词",
+          "then": "列表实时过滤，只显示标题或描述中包含该关键词的 Todo",
+          "testable": true
+        },
+        {
+          "id": "AC-017-2",
+          "given": "用户在搜索框中输入了关键词",
+          "when": "清空搜索框",
+          "then": "列表恢复显示所有 Todo（受当前筛选条件约束）",
+          "testable": true
+        },
+        {
+          "id": "AC-017-3",
+          "given": "用户在搜索框中输入了关键词",
+          "when": "没有任何 Todo 匹配该关键词",
+          "then": "列表显示空状态，提示「未找到匹配的待办事项」",
+          "testable": true
+        }
+      ],
+      "dependencies": ["US-005"],
+      "assigned_phase": "Phase 3",
+      "status": "todo"
+    }
+  ]
+}

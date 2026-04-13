@@ -1,0 +1,69 @@
+{
+  "$schema": "design_tokens_v1",
+  "version": "1.0.0",
+  "colors": {
+    "primary":        { "value": "#4F46E5", "description": "主色调（靛蓝色，传达效率与专注）" },
+    "primary-hover":  { "value": "#4338CA", "description": "主色调悬停态" },
+    "primary-active": { "value": "#3730A3", "description": "主色调按下态" },
+    "primary-light":  { "value": "#EEF2FF", "description": "主色调浅背景（选中行、浅底色卡片）" },
+    "secondary":      { "value": "#F1F5F9", "description": "次要背景（侧边栏、筛选区域）" },
+    "error":          { "value": "#DC2626", "description": "错误状态（校验失败、删除警告）" },
+    "error-light":    { "value": "#FEF2F2", "description": "错误浅背景" },
+    "success":        { "value": "#16A34A", "description": "成功状态（已完成、操作成功提示）" },
+    "success-light":  { "value": "#F0FDF4", "description": "成功浅背景" },
+    "warning":        { "value": "#F59E0B", "description": "警告状态（二次确认提示）" },
+    "warning-light":  { "value": "#FFFBEB", "description": "警告浅背景" },
+    "text-primary":   { "value": "#1E293B", "description": "主要文字（标题、正文）" },
+    "text-secondary": { "value": "#64748B", "description": "次要文字（描述、占位符、时间戳）" },
+    "text-disabled":  { "value": "#94A3B8", "description": "禁用态文字" },
+    "text-inverse":   { "value": "#FFFFFF", "description": "反白文字（深色背景上）" },
+    "border":         { "value": "#E2E8F0", "description": "默认边框" },
+    "border-focus":   { "value": "#4F46E5", "description": "聚焦态边框（输入框聚焦）" },
+    "bg-page":        { "value": "#F8FAFC", "description": "页面背景色" },
+    "bg-card":        { "value": "#FFFFFF", "description": "卡片/面板背景色" },
+    "bg-sidebar":     { "value": "#F1F5F9", "description": "侧边栏背景色" },
+    "bg-overlay":     { "value": "rgba(15, 23, 42, 0.5)", "description": "遮罩层背景" },
+    "tag-blue":       { "value": "#DBEAFE", "description": "蓝色标签背景" },
+    "tag-green":      { "value": "#DCFCE7", "description": "绿色标签背景" },
+    "tag-purple":     { "value": "#F3E8FF", "description": "紫色标签背景" },
+    "tag-orange":     { "value": "#FED7AA", "description": "橙色标签背景" },
+    "tag-pink":       { "value": "#FCE7F3", "description": "粉色标签背景" },
+    "completed-line": { "value": "#94A3B8", "description": "已完成 Todo 删除线及文字颜色" }
+  },
+  "typography": {
+    "heading-1": { "size": "32px", "weight": 700, "line_height": 1.25, "description": "页面主标题" },
+    "heading-2": { "size": "24px", "weight": 600, "line_height": 1.33, "description": "卡片/区域标题" },
+    "heading-3": { "size": "20px", "weight": 600, "line_height": 1.4, "description": "子标题" },
+    "heading-4": { "size": "16px", "weight": 600, "line_height": 1.5, "description": "列表项标题" },
+    "body":      { "size": "14px", "weight": 400, "line_height": 1.57, "description": "正文内容" },
+    "body-medium": { "size": "14px", "weight": 500, "line_height": 1.57, "description": "正文强调" },
+    "caption":   { "size": "12px", "weight": 400, "line_height": 1.33, "description": "辅助说明、时间戳" },
+    "button":    { "size": "14px", "weight": 500, "line_height": 1.43, "description": "按钮文字" },
+    "tag":       { "size": "12px", "weight": 500, "line_height": 1.0, "description": "标签文字" }
+  },
+  "spacing": {
+    "xs":  "4px",
+    "sm":  "8px",
+    "md":  "16px",
+    "lg":  "24px",
+    "xl":  "32px",
+    "xxl": "48px"
+  },
+  "breakpoints": {
+    "mobile":  "< 768px",
+    "tablet":  "768px - 1024px",
+    "desktop": "> 1024px"
+  },
+  "border_radius": {
+    "sm":   "4px",
+    "md":   "8px",
+    "lg":   "16px",
+    "full": "9999px"
+  },
+  "shadows": {
+    "sm": "0 1px 2px rgba(0, 0, 0, 0.05)",
+    "md": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)",
+    "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)",
+    "focus-ring": "0 0 0 3px rgba(79, 70, 229, 0.25)"
+  }
+}
